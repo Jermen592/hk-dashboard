@@ -179,6 +179,82 @@ npx serve .
 3. 輸入 `https://github.com/badboyhong/hk-dashboard`
 4. 點「Run ▶」
 
+### # HK Dashboard (香港數據儀表板)
+
+一個用於監控香港各類公開數據的輕量級網頁儀表板。
+
+---
+
+## 快速開始（使用 Docker）
+
+### 方法一：本地建置並運行
+
+透過複製本倉庫並使用 Docker 進行建置與運行：
+
+```bash
+# Clone 複製你的 Fork 倉庫
+git clone [https://github.com/donkey46mai/hk-dashboard.git](https://github.com/donkey46mai/hk-dashboard.git)
+cd hk-dashboard
+
+# 建置 Docker 映像檔 (Image)
+docker build -t hk-dashboard .
+
+# 運行 Docker 容器 (Container)
+docker run -d -p 8080:80 --name hk-dashboard-app hk-dashboard
+```
+
+完成後，即可在瀏覽器訪問 **`http://localhost:8080`** 查看儀表板。
+
+---
+
+### 方法二：使用 Docker Compose 部署
+
+你亦可以使用 `docker-compose` 進行快速管理。首先在專案根目錄建立 `docker-compose.yml` 檔案：
+
+```yaml
+version: '3.8'
+services:
+  dashboard:
+    build: .
+    ports:
+      - "8080:80"
+    container_name: hk-dashboard
+    restart: always
+```
+
+然後執行以下指令啟動服務：
+
+```bash
+docker compose up -d
+```
+
+---
+
+## 本地開發與測試（不安裝 Docker）
+
+如果你想直接在本地環境測試，可以選用以下方法：
+
+**使用 Python：**
+```bash
+python3 -m http.server 8080
+```
+
+**使用 Node.js：**
+```bash
+npx serve .
+```
+
+---
+
+## 專案結構
+
+```text
+├── Dockerfile          # Docker 映像檔建置設定
+├── .dockerignore       # Docker 忽略檔案清單
+├── index.html          # 儀表板主頁面
+└── README.md           # 專案說明文件
+```
+
 ---
 
 ## 🏗 Project Structure · 項目結構
