@@ -1,0 +1,6 @@
+.git
+.gitignore
+.gitignore_temp/
+README.md
+Dockerfile
+.dockerignore
